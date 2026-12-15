@@ -1,0 +1,110 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "lamp_on": "createcrane:block/lamp_on",
+  "brass": "create:block/brass_block",
+  "particle": "create:block/brass_casing"
+ },
+ "elements": [
+  {
+   "from": [
+    6.45,
+    13.5,
+    10.45
+   ],
+   "to": [
+    7.45,
+    13.7,
+    11.45
+   ],
+   "faces": {
+    "north": {
+     "texture": "#brass"
+    },
+    "south": {
+     "texture": "#brass"
+    },
+    "east": {
+     "texture": "#brass"
+    },
+    "west": {
+     "texture": "#brass"
+    },
+    "up": {
+     "texture": "#brass"
+    },
+    "down": {
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    6.6,
+    13.6,
+    10.6
+   ],
+   "to": [
+    7.3,
+    14.15,
+    11.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lamp_on",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#lamp_on",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#lamp_on",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#lamp_on",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#lamp_on",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#lamp_on",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

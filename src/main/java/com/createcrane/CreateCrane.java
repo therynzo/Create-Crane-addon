@@ -1,0 +1,102 @@
+package com.createcrane;
+
+import com.createcrane.net.Network;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+@Mod(CreateCrane.ID)
+public class CreateCrane {
+    public static final String ID = "createcrane";
+
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
+
+    public static final DeferredBlock<DashboardBlock> DASHBOARD = BLOCKS.register("dashboard",
+            () -> new DashboardBlock(BlockBehaviour.Properties.of().strength(2f).sound(SoundType.WOOD).noOcclusion()));
+    public static final DeferredItem<BlockItem> DASHBOARD_ITEM = ITEMS.registerSimpleBlockItem(DASHBOARD);
+    public static final DeferredBlock<HydraulicBlock> HYDRAULIC = BLOCKS.register("hydraulic_drive",
+            () -> new HydraulicBlock(BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL).noOcclusion()));
+    public static final DeferredItem<BlockItem> HYDRAULIC_ITEM = ITEMS.registerSimpleBlockItem(HYDRAULIC);
+    public static final DeferredItem<Item> STEERING_WHEEL = ITEMS.registerSimpleItem("steering_wheel");
+    public static final DeferredItem<Item> PEDALS = ITEMS.registerSimpleItem("pedals");
+    public static final DeferredItem<Item> THROTTLE = ITEMS.registerSimpleItem("throttle");
+    public static final DeferredItem<Item> BUTTON = ITEMS.registerSimpleItem("button");
+    public static final DeferredItem<Item> PUSH_BUTTON = ITEMS.registerSimpleItem("push_button");
+    public static final DeferredItem<Item> TOGGLE_SWITCH = ITEMS.registerSimpleItem("toggle_switch");
+    public static final DeferredItem<Item> STOP_BUTTON = ITEMS.registerSimpleItem("stop_button");
+    public static final DeferredItem<Item> LINK_REMOTE = ITEMS.register("link_remote",
+            () -> new LinkRemoteItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> LINK_CUTTER = ITEMS.register("link_cutter",
+            () -> new LinkCutterItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DashboardBlockEntity>> DASHBOARD_BE =
+            BLOCK_ENTITIES.register("dashboard",
+                    () -> BlockEntityType.Builder.of(DashboardBlockEntity::new, DASHBOARD.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HydraulicBlockEntity>> HYDRAULIC_BE =
+            BLOCK_ENTITIES.register("hydraulic_drive",
+                    () -> BlockEntityType.Builder.of(HydraulicBlockEntity::new, HYDRAULIC.get()).build(null));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<LinkMenu>> LINK_MENU =
+            MENUS.register("links", () -> IMenuTypeExtension.create(LinkMenu::new));
+
+    static {
+        TABS.register("main", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.createcrane"))
+                .withTabFactory(BannerTab::new)
+                .icon(() -> STEERING_WHEEL.get().getDefaultInstance())
+                .displayItems((params, out) -> {
+                    out.accept(DASHBOARD_ITEM.get());
+                    out.accept(HYDRAULIC_ITEM.get());
+                    out.accept(STEERING_WHEEL.get());
+                    out.accept(PEDALS.get());
+                    out.accept(THROTTLE.get());
+                    out.accept(BUTTON.get());
+                    out.accept(PUSH_BUTTON.get());
+                    out.accept(TOGGLE_SWITCH.get());
+                    out.accept(STOP_BUTTON.get());
+                    out.accept(LINK_REMOTE.get());
+                    out.accept(LINK_CUTTER.get());
+                })
+                .build());
+    }
+
+    public CreateCrane(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        BLOCK_ENTITIES.register(bus);
+        MENUS.register(bus);
+        TABS.register(bus);
+        bus.addListener(Network::register);
+        NeoForge.EVENT_BUS.addListener(CreateCrane::allowSneakUse);
+    }
+
+    /** Lets shift + right-click reach the dashboard even with something in the off hand. */
+    private static void allowSneakUse(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getEntity().isShiftKeyDown() && event.getEntity().getMainHandItem().isEmpty()
+                && event.getLevel().getBlockState(event.getPos()).is(DASHBOARD.get()))
+            event.setUseBlock(TriState.TRUE);
+    }
+}

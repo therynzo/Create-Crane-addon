@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "D",
+  "B",
+  "A"
+ ],
+ "key": {
+  "D": {
+   "item": "minecraft:red_dye"
+  },
+  "B": {
+   "item": "minecraft:stone_button"
+  },
+  "A": {
+   "item": "create:andesite_alloy"
+  }
+ },
+ "result": {
+  "id": "createcrane:stop_button",
+  "count": 4
+ }
+}

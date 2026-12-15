@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "BRB",
+  "PAP",
+  "P P"
+ ],
+ "key": {
+  "B": {
+   "item": "create:brass_ingot"
+  },
+  "R": {
+   "item": "create:redstone_link"
+  },
+  "P": {
+   "item": "minecraft:spruce_planks"
+  },
+  "A": {
+   "item": "create:andesite_casing"
+  }
+ },
+ "result": {
+  "id": "createcrane:dashboard",
+  "count": 1
+ }
+}

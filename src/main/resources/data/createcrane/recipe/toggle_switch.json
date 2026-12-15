@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "L",
+  "R",
+  "A"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lever"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "A": {
+   "item": "create:andesite_alloy"
+  }
+ },
+ "result": {
+  "id": "createcrane:toggle_switch",
+  "count": 4
+ }
+}

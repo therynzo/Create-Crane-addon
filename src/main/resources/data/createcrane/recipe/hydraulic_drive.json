@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "BPB",
+  "SCS",
+  "BPB"
+ ],
+ "key": {
+  "B": {
+   "item": "create:brass_ingot"
+  },
+  "P": {
+   "item": "create:fluid_pipe"
+  },
+  "S": {
+   "item": "create:shaft"
+  },
+  "C": {
+   "item": "create:andesite_casing"
+  }
+ },
+ "result": {
+  "id": "createcrane:hydraulic_drive",
+  "count": 1
+ }
+}

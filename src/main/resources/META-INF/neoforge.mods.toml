@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="createcrane"
+version="0.1"
+displayName="Create: Crane"
+logoFile="logo.png"
+logoBlur=false
+authors="CocoStudio"
+credits="Official Made By CocoStudio"
+description='''An add-on for Create and Create Aeronautics: a wooden Crane Desk and Hydraulic Drives for building cranes that lift and drop physics objects and cars.
+Official Made By CocoStudio. Not affiliated with the Create team.'''
+
+[[dependencies.createcrane]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.createcrane]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.createcrane]]
+modId="create"
+type="required"
+versionRange="[6.0.10,)"
+ordering="AFTER"
+side="BOTH"

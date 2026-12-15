@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  " L ",
+  "ABA",
+  " A "
+ ],
+ "key": {
+  "L": {
+   "item": "create:redstone_link"
+  },
+  "B": {
+   "item": "minecraft:stone_button"
+  },
+  "A": {
+   "item": "create:andesite_alloy"
+  }
+ },
+ "result": {
+  "id": "createcrane:link_remote",
+  "count": 1
+ }
+}

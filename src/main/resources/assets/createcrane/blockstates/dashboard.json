@@ -1,0 +1,390 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "createcrane:block/dashboard"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "left": "false"
+   },
+   "apply": {
+    "model": "createcrane:block/side_left"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "right": "false"
+   },
+   "apply": {
+    "model": "createcrane:block/side_right"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "pedals": "true"
+   },
+   "apply": {
+    "model": "createcrane:block/pedals"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "top": "wheel"
+   },
+   "apply": {
+    "model": "createcrane:block/wheel_column"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "top": "throttle"
+   },
+   "apply": {
+    "model": "createcrane:block/throttle_base"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "buttons": "1|2|3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "buttons": "2|3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "buttons": "3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "buttons": "4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "createcrane:block/dashboard",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "left": "false"
+   },
+   "apply": {
+    "model": "createcrane:block/side_left",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "right": "false"
+   },
+   "apply": {
+    "model": "createcrane:block/side_right",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "pedals": "true"
+   },
+   "apply": {
+    "model": "createcrane:block/pedals",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "top": "wheel"
+   },
+   "apply": {
+    "model": "createcrane:block/wheel_column",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "top": "throttle"
+   },
+   "apply": {
+    "model": "createcrane:block/throttle_base",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "buttons": "1|2|3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "buttons": "2|3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "buttons": "3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "buttons": "4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "createcrane:block/dashboard",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "left": "false"
+   },
+   "apply": {
+    "model": "createcrane:block/side_left",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "right": "false"
+   },
+   "apply": {
+    "model": "createcrane:block/side_right",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "pedals": "true"
+   },
+   "apply": {
+    "model": "createcrane:block/pedals",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "top": "wheel"
+   },
+   "apply": {
+    "model": "createcrane:block/wheel_column",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "top": "throttle"
+   },
+   "apply": {
+    "model": "createcrane:block/throttle_base",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "buttons": "1|2|3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "buttons": "2|3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "buttons": "3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "buttons": "4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "createcrane:block/dashboard",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "left": "false"
+   },
+   "apply": {
+    "model": "createcrane:block/side_left",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "right": "false"
+   },
+   "apply": {
+    "model": "createcrane:block/side_right",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "pedals": "true"
+   },
+   "apply": {
+    "model": "createcrane:block/pedals",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "top": "wheel"
+   },
+   "apply": {
+    "model": "createcrane:block/wheel_column",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "top": "throttle"
+   },
+   "apply": {
+    "model": "createcrane:block/throttle_base",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "buttons": "1|2|3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "buttons": "2|3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "buttons": "3|4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "buttons": "4"
+   },
+   "apply": {
+    "model": "createcrane:block/button_base_4",
+    "y": 270
+   }
+  }
+ ]
+}

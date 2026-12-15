@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "redstone",
+ "pattern": [
+  "B",
+  "R",
+  "A"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:oak_button"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "A": {
+   "item": "create:andesite_alloy"
+  }
+ },
+ "result": {
+  "id": "createcrane:push_button",
+  "count": 4
+ }
+}
