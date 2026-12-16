@@ -39,9 +39,7 @@ public class CreateCrane {
     public static final DeferredBlock<HydraulicBlock> HYDRAULIC = BLOCKS.register("hydraulic_drive",
             () -> new HydraulicBlock(BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL).noOcclusion()));
     public static final DeferredItem<BlockItem> HYDRAULIC_ITEM = ITEMS.registerSimpleBlockItem(HYDRAULIC);
-    public static final DeferredItem<Item> STEERING_WHEEL = ITEMS.registerSimpleItem("steering_wheel");
-    public static final DeferredItem<Item> PEDALS = ITEMS.registerSimpleItem("pedals");
-    public static final DeferredItem<Item> THROTTLE = ITEMS.registerSimpleItem("throttle");
+    public static final DeferredItem<Item> JOYSTICK = ITEMS.registerSimpleItem("joystick");
     public static final DeferredItem<Item> BUTTON = ITEMS.registerSimpleItem("button");
     public static final DeferredItem<Item> PUSH_BUTTON = ITEMS.registerSimpleItem("push_button");
     public static final DeferredItem<Item> TOGGLE_SWITCH = ITEMS.registerSimpleItem("toggle_switch");
@@ -66,13 +64,11 @@ public class CreateCrane {
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.createcrane"))
                 .withTabFactory(BannerTab::new)
-                .icon(() -> STEERING_WHEEL.get().getDefaultInstance())
+                .icon(() -> JOYSTICK.get().getDefaultInstance())
                 .displayItems((params, out) -> {
                     out.accept(DASHBOARD_ITEM.get());
                     out.accept(HYDRAULIC_ITEM.get());
-                    out.accept(STEERING_WHEEL.get());
-                    out.accept(PEDALS.get());
-                    out.accept(THROTTLE.get());
+                    out.accept(JOYSTICK.get());
                     out.accept(BUTTON.get());
                     out.accept(PUSH_BUTTON.get());
                     out.accept(TOGGLE_SWITCH.get());

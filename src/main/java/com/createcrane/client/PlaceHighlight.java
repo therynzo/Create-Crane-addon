@@ -50,18 +50,13 @@ public final class PlaceHighlight {
     private static boolean slot(ItemStack stack, BlockState state, PoseStack pose, MultiBufferSource buffers) {
         TopPart top = state.getValue(DashboardBlock.TOP);
         int buttons = state.getValue(DashboardBlock.BUTTONS);
-        boolean topFree = top == TopPart.NONE && buttons == 0;
 
-        if (stack.is(CreateCrane.STEERING_WHEEL.get()))
-            draw(pose, buffers, pixels(2.5, 13, 2, 13.5, 22, 9), topFree);
-        else if (stack.is(CreateCrane.THROTTLE.get()))
-            draw(pose, buffers, pixels(4.5, 13, 5, 11.5, 18, 13), topFree);
-        else if (stack.is(CreateCrane.PEDALS.get()))
-            draw(pose, buffers, pixels(2, 0, 1, 14, 4, 13), !state.getValue(DashboardBlock.PEDALS));
+        if (stack.is(CreateCrane.JOYSTICK.get()))
+            draw(pose, buffers, pixels(1, 13, 5, 5, 22, 11), top == TopPart.NONE && buttons <= 3);
         else if (ButtonStyle.of(stack.getItem()) != null) {
-            if (buttons < 4) {
+            if (buttons < DashboardBlock.maxButtons(state)) {
                 double x = DashboardBlock.BUTTON_X[buttons];
-                draw(pose, buffers, pixels(x - 1.5, 13, 6, x + 1.5, 15.5, 11.5), top == TopPart.NONE);
+                draw(pose, buffers, pixels(x - 1.5, 13, 6, x + 1.5, 15.5, 11.5), true);
             } else {
                 draw(pose, buffers, pixels(1, 13, 6, 15, 15.5, 11.5), false);
             }

@@ -51,21 +51,15 @@ public class DashboardRenderer implements BlockEntityRenderer<DashboardBlockEnti
         pose.mulPose(Axis.YP.rotationDegrees(facing));
         pose.translate(-0.5, 0, -0.5);
 
-        if (top == TopPart.WHEEL) {
+        if (top == TopPart.JOYSTICK) {
+            draw(CraneClient.JOY_BASE, state, pose, buffers, light, overlay);
             pose.pushPose();
-            pose.translate(0.5, 17.5 / 16, 5.0 / 16);
-            pose.mulPose(Axis.XP.rotationDegrees(40));
-            pose.mulPose(Axis.ZP.rotationDegrees(dashboard.getRenderSteer(partialTick) * 6));
-            pose.scale(0.75f, 0.75f, 0.75f);
-            pose.translate(-0.5, -0.5, -0.5);
-            draw(CraneClient.WHEEL_MODEL, state, pose, buffers, light, overlay);
-            pose.popPose();
-        } else if (top == TopPart.THROTTLE) {
-            pose.pushPose();
-            pose.translate(0.5, 14.0 / 16, 9.0 / 16);
-            pose.mulPose(Axis.XP.rotationDegrees(-35 + dashboard.getRenderThrottle(partialTick) * 70 / 15));
-            pose.translate(-0.5, -14.0 / 16, -9.0 / 16);
-            draw(CraneClient.LEVER_MODEL, state, pose, buffers, light, overlay);
+            pose.translate(3.0 / 16, 14.5 / 16, 8.0 / 16);
+            // Forward pushes the knob away from the player, right tilts it to the right.
+            pose.mulPose(Axis.XP.rotationDegrees(-dashboard.getRenderLift(partialTick) * 1.8f));
+            pose.mulPose(Axis.ZP.rotationDegrees(-dashboard.getRenderSteer(partialTick) * 1.8f));
+            pose.translate(-3.0 / 16, -14.5 / 16, -8.0 / 16);
+            draw(CraneClient.JOY_STICK, state, pose, buffers, light, overlay);
             pose.popPose();
         }
 
@@ -121,11 +115,6 @@ public class DashboardRenderer implements BlockEntityRenderer<DashboardBlockEnti
         pose.scale(0.018f, -0.018f, 0.018f);
 
         Component lever = null;
-        for (DashboardBlockEntity section : dashboard.row())
-            if (section.getBlockState().getValue(DashboardBlock.TOP) == TopPart.THROTTLE) {
-                lever = Component.translatable("hologram.createcrane.throttle", section.getThrottle());
-                break;
-            }
 
         Font font = context.getFont();
         Matrix4f matrix = pose.last().pose();

@@ -1,125 +1,120 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "quadrant": "createcrane:block/quadrant",
-  "steel": "createcrane:block/steel",
   "gunmetal": "create:block/industrial_iron_block",
+  "steel": "createcrane:block/steel",
+  "knob": "createcrane:block/knob",
+  "rubber": "createcrane:block/rubber",
   "brass": "create:block/brass_block",
   "particle": "create:block/brass_casing"
  },
  "elements": [
   {
    "from": [
-    4.5,
-    13,
-    5
+    6.2,
+    0.5,
+    5.2
    ],
    "to": [
-    11.5,
-    13.6,
-    13
+    9.8,
+    1.4000000000000004,
+    10.8
    ],
    "faces": {
     "north": {
-     "texture": "#brass"
+     "texture": "#gunmetal"
     },
     "south": {
-     "texture": "#brass"
+     "texture": "#gunmetal"
     },
     "east": {
-     "texture": "#brass"
+     "texture": "#gunmetal"
     },
     "west": {
-     "texture": "#brass"
+     "texture": "#gunmetal"
     },
     "up": {
-     "texture": "#brass"
+     "texture": "#gunmetal"
     },
     "down": {
-     "texture": "#brass"
+     "texture": "#gunmetal"
     }
    }
   },
   {
    "from": [
-    5,
-    13.6,
+    6.5,
+    1.4000000000000004,
     5.5
    ],
    "to": [
-    11,
-    14.2,
-    12.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "#gunmetal"
-    },
-    "south": {
-     "texture": "#gunmetal"
-    },
-    "east": {
-     "texture": "#gunmetal"
-    },
-    "west": {
-     "texture": "#gunmetal"
-    },
-    "up": {
-     "texture": "#quadrant",
-     "uv": [
-      0,
-      0,
-      16,
-      16
-     ]
-    },
-    "down": {
-     "texture": "#gunmetal"
-    }
-   }
-  },
-  {
-   "from": [
-    4.6,
-    13.6,
-    7.5
-   ],
-   "to": [
-    5.4,
-    15.2,
+    9.5,
+    1.6999999999999993,
     10.5
    ],
    "faces": {
     "north": {
-     "texture": "#steel"
+     "texture": "#brass"
     },
     "south": {
-     "texture": "#steel"
+     "texture": "#brass"
     },
     "east": {
-     "texture": "#steel"
+     "texture": "#brass"
     },
     "west": {
-     "texture": "#steel"
+     "texture": "#brass"
     },
     "up": {
-     "texture": "#steel"
+     "texture": "#brass"
     },
     "down": {
-     "texture": "#steel"
+     "texture": "#brass"
     }
    }
   },
   {
    "from": [
-    10.6,
-    13.6,
-    7.5
+    7.0,
+    1.6999999999999993,
+    6.8
    ],
    "to": [
-    11.4,
-    15.2,
-    10.5
+    9.0,
+    2.9000000000000004,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rubber"
+    },
+    "south": {
+     "texture": "#rubber"
+    },
+    "east": {
+     "texture": "#rubber"
+    },
+    "west": {
+     "texture": "#rubber"
+    },
+    "up": {
+     "texture": "#rubber"
+    },
+    "down": {
+     "texture": "#rubber"
+    }
+   }
+  },
+  {
+   "from": [
+    7.7,
+    1.9000000000000004,
+    7.7
+   ],
+   "to": [
+    8.3,
+    6.699999999999999,
+    8.3
    ],
    "faces": {
     "north": {
@@ -144,46 +139,46 @@
   },
   {
    "from": [
-    4.4,
-    14.2,
-    8.5
+    7.1,
+    6.5,
+    7.1
    ],
    "to": [
-    4.6,
-    15,
-    9.5
+    8.9,
+    8.899999999999999,
+    8.9
    ],
    "faces": {
     "north": {
-     "texture": "#brass"
+     "texture": "#knob"
     },
     "south": {
-     "texture": "#brass"
+     "texture": "#knob"
     },
     "east": {
-     "texture": "#brass"
+     "texture": "#knob"
     },
     "west": {
-     "texture": "#brass"
+     "texture": "#knob"
     },
     "up": {
-     "texture": "#brass"
+     "texture": "#knob"
     },
     "down": {
-     "texture": "#brass"
+     "texture": "#knob"
     }
    }
   },
   {
    "from": [
-    11.4,
-    14.2,
-    8.5
+    7.4,
+    6.100000000000001,
+    7.4
    ],
    "to": [
-    11.6,
-    15,
-    9.5
+    8.6,
+    6.600000000000001,
+    8.6
    ],
    "faces": {
     "north": {

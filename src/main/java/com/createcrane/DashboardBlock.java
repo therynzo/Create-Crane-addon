@@ -48,13 +48,12 @@ public class DashboardBlock extends Block implements EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<TopPart> TOP = EnumProperty.create("top", TopPart.class);
     public static final IntegerProperty BUTTONS = IntegerProperty.create("buttons", 0, 4);
-    public static final BooleanProperty PEDALS = BooleanProperty.create("pedals");
     /** Joined to another dashboard on the driver's left or right. */
     public static final BooleanProperty LEFT = BooleanProperty.create("left");
     public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 
     /** Button centres in pixels, ordered from the driver's left to right. */
-    public static final double[] BUTTON_X = {13.5, 9.833, 6.167, 2.5};
+    public static final double[] BUTTON_X = {13.5, 10.0, 6.5, 3.0};
 
     private static final TagKey<Item> WRENCHES =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "tools/wrench"));
@@ -62,12 +61,12 @@ public class DashboardBlock extends Block implements EntityBlock {
     public DashboardBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TOP, TopPart.NONE)
-                .setValue(BUTTONS, 0).setValue(PEDALS, false).setValue(LEFT, false).setValue(RIGHT, false));
+                .setValue(BUTTONS, 0).setValue(LEFT, false).setValue(RIGHT, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, TOP, BUTTONS, PEDALS, LEFT, RIGHT);
+        builder.add(FACING, TOP, BUTTONS, LEFT, RIGHT);
     }
 
     @Override
@@ -117,13 +116,16 @@ public class DashboardBlock extends Block implements EntityBlock {
             shape = Shapes.or(shape, part(facing, 14, 0, 4, 16, 9, 14));
         if (!state.getValue(RIGHT))
             shape = Shapes.or(shape, part(facing, 0, 0, 4, 2, 9, 14));
-        if (state.getValue(PEDALS))
-            shape = Shapes.or(shape, part(facing, 2, 0, 1, 14, 1, 14));
         for (int i = 0; i < state.getValue(BUTTONS); i++)
             shape = Shapes.or(shape, part(facing, BUTTON_X[i] - 1.5, 13, 6, BUTTON_X[i] + 1.5, 15, 11.5));
-        if (state.getValue(TOP) == TopPart.THROTTLE)
-            shape = Shapes.or(shape, part(facing, 4.5, 13, 5, 11.5, 18, 13));
+        if (state.getValue(TOP) == TopPart.JOYSTICK)
+            shape = Shapes.or(shape, part(facing, 1, 13, 5, 5, 22, 11));
         return shape;
+    }
+
+    /** The joystick takes the last slot on the left, so one fewer lever fits beside it. */
+    public static int maxButtons(BlockState state) {
+        return state.getValue(TOP) == TopPart.JOYSTICK ? 3 : 4;
     }
 
     /** A box given for a north-facing board, turned to the real facing. */
@@ -146,24 +148,20 @@ public class DashboardBlock extends Block implements EntityBlock {
                                               Player player, InteractionHand hand, BlockHitResult hit) {
         TopPart top = state.getValue(TOP);
         int buttons = state.getValue(BUTTONS);
-        boolean topFree = top == TopPart.NONE && buttons == 0;
+        int slots = maxButtons(state);
 
-        if (stack.is(CreateCrane.STEERING_WHEEL.get()) && topFree)
-            return mount(stack, state.setValue(TOP, TopPart.WHEEL), level, pos, player);
-        if (stack.is(CreateCrane.THROTTLE.get()) && topFree)
-            return mount(stack, state.setValue(TOP, TopPart.THROTTLE), level, pos, player);
+        if (stack.is(CreateCrane.JOYSTICK.get()) && top == TopPart.NONE && buttons <= 3)
+            return mount(stack, state.setValue(TOP, TopPart.JOYSTICK), level, pos, player);
         ButtonStyle style = ButtonStyle.of(stack.getItem());
-        if (style != null && top == TopPart.NONE && buttons < 4
+        if (style != null && buttons < slots
                 && level.getBlockEntity(pos) instanceof DashboardBlockEntity dashboard) {
             if (!level.isClientSide)
                 dashboard.setButtonStyle(buttons, style);
             return mount(stack, state.setValue(BUTTONS, buttons + 1), level, pos, player);
         }
-        if (stack.is(CreateCrane.PEDALS.get()) && !state.getValue(PEDALS))
-            return mount(stack, state.setValue(PEDALS, true), level, pos, player);
 
-        // Wrench takes off one part at a time: buttons, then the top part, then the pedals.
-        if (stack.is(WRENCHES) && (!topFree || state.getValue(PEDALS))) {
+        // Wrench takes off one part at a time: levers and buttons, then the joystick.
+        if (stack.is(WRENCHES) && (top != TopPart.NONE || buttons > 0)) {
             if (!level.isClientSide) {
                 BlockState next;
                 Item returned;
@@ -174,12 +172,9 @@ public class DashboardBlock extends Block implements EntityBlock {
                         returned = dashboard.getButtonStyle(buttons - 1).item();
                         dashboard.clearButton(buttons - 1);
                     }
-                } else if (top != TopPart.NONE) {
-                    next = state.setValue(TOP, TopPart.NONE);
-                    returned = top == TopPart.WHEEL ? CreateCrane.STEERING_WHEEL.get() : CreateCrane.THROTTLE.get();
                 } else {
-                    next = state.setValue(PEDALS, false);
-                    returned = CreateCrane.PEDALS.get();
+                    next = state.setValue(TOP, TopPart.NONE);
+                    returned = CreateCrane.JOYSTICK.get();
                 }
                 level.setBlock(pos, next, Block.UPDATE_ALL);
                 player.getInventory().placeItemBackInInventory(new ItemStack(returned));
@@ -226,12 +221,6 @@ public class DashboardBlock extends Block implements EntityBlock {
                     dashboard.toggleButton(i);
                     return InteractionResult.CONSUME;
                 }
-        if (state.getValue(TOP) == TopPart.THROTTLE && y >= 12.9 && localZ >= 5 && localZ <= 13
-                && localX >= 4.5 && localX <= 11.5) {
-            // Far half pushes the lever up, near half pulls it down.
-            dashboard.moveThrottle(localZ > 9 ? 3 : -3);
-            return InteractionResult.CONSUME;
-        }
         dashboard.startDriving(serverPlayer);
         return InteractionResult.CONSUME;
     }

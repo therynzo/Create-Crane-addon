@@ -2,19 +2,23 @@
  "type": "minecraft:crafting_shaped",
  "category": "redstone",
  "pattern": [
-  "I I",
-  "A A"
+  "B",
+  "A",
+  "C"
  ],
  "key": {
-  "I": {
-   "item": "minecraft:iron_ingot"
+  "B": {
+   "item": "minecraft:redstone_block"
   },
   "A": {
    "item": "create:andesite_alloy"
+  },
+  "C": {
+   "item": "create:andesite_casing"
   }
  },
  "result": {
-  "id": "createcrane:pedals",
+  "id": "createcrane:joystick",
   "count": 1
  }
 }

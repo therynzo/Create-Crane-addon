@@ -36,8 +36,8 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
     private long lastInput;
     /** -15 (full left) to 15 (full right). */
     private int steer;
-    /** Throttle lever position, 0 to 15. Stays where it is left. */
-    private int throttle;
+    /** -15 (full back) to 15 (full forward). */
+    private int lift;
     /** One bit per dashboard button. */
     private int buttons;
     /** Two bits of style per button. */
@@ -51,7 +51,7 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
     // client only
     private Vec3 lastWorldPos;
     private double speed;
-    private float renderSteer, lastRenderSteer, renderThrottle, lastRenderThrottle;
+    private float renderSteer, lastRenderSteer, renderLift, lastRenderLift;
 
     public DashboardBlockEntity(BlockPos pos, BlockState state) {
         super(CreateCrane.DASHBOARD_BE.get(), pos, state);
@@ -86,7 +86,7 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
         boolean controls = false;
         for (DashboardBlockEntity section : row()) {
             BlockState state = section.getBlockState();
-            controls |= state.getValue(DashboardBlock.TOP) != TopPart.NONE || state.getValue(DashboardBlock.PEDALS);
+            controls |= state.getValue(DashboardBlock.TOP) != TopPart.NONE;
             if (section.driver != null && !section.driver.equals(player.getUUID())) {
                 player.displayClientMessage(Component.translatable("message.createcrane.busy"), true);
                 return;
@@ -135,22 +135,22 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
 
         int held = heldKeys();
         TopPart top = getBlockState().getValue(DashboardBlock.TOP);
+        boolean stick = top == TopPart.JOYSTICK;
         int target = 0;
-        if (top == TopPart.WHEEL && (held & KEY_LEFT) != 0)
+        if (stick && (held & KEY_LEFT) != 0)
             target -= 15;
-        if (top == TopPart.WHEEL && (held & KEY_RIGHT) != 0)
+        if (stick && (held & KEY_RIGHT) != 0)
             target += 15;
-        if (steer != target) {
-            // Ramp so the front wheels turn smoothly; return to centre a bit faster.
-            int step = target == 0 ? STEER_STEP + 1 : STEER_STEP;
-            steer = steer < target ? Math.min(target, steer + step) : Math.max(target, steer - step);
+        int liftTarget = 0;
+        if (stick && (held & KEY_FORWARD) != 0)
+            liftTarget += 15;
+        if (stick && (held & KEY_BACKWARD) != 0)
+            liftTarget -= 15;
+        if (steer != target || lift != liftTarget) {
+            // Ramp so the crane moves smoothly; return to centre a bit faster.
+            steer = ramp(steer, target);
+            lift = ramp(lift, liftTarget);
             sync();
-        }
-        if (top == TopPart.THROTTLE && level.getGameTime() % 3 == 0) {
-            if ((held & KEY_THROTTLE_UP) != 0)
-                moveThrottle(1);
-            if ((held & KEY_THROTTLE_DOWN) != 0)
-                moveThrottle(-1);
         }
 
         for (int i = 0; i < 4; i++)
@@ -159,6 +159,11 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
 
         updateLinks();
         pruneTargets();
+    }
+
+    private static int ramp(int value, int target) {
+        int step = target == 0 ? STEER_STEP + 1 : STEER_STEP;
+        return value < target ? Math.min(target, value + step) : Math.max(target, value - step);
     }
 
     private int heldKeys() {
@@ -170,32 +175,23 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
     public boolean isActive(Channel channel) {
         BlockState state = getBlockState();
         return switch (channel) {
-            case FORWARD, BACKWARD, BRAKE -> state.getValue(DashboardBlock.PEDALS);
-            case LEFT, RIGHT -> state.getValue(DashboardBlock.TOP) == TopPart.WHEEL;
-            case THROTTLE, IDLE -> state.getValue(DashboardBlock.TOP) == TopPart.THROTTLE;
+            case FORWARD, BACKWARD, LEFT, RIGHT -> state.getValue(DashboardBlock.TOP) == TopPart.JOYSTICK;
             case BUTTON_1, BUTTON_2, BUTTON_3, BUTTON_4 ->
                     state.getValue(DashboardBlock.BUTTONS) > channel.ordinal() - Channel.BUTTON_1.ordinal();
-            case SPEED, REVERSE -> false;
+            case BRAKE, THROTTLE, IDLE, SPEED, REVERSE -> false;
         };
     }
 
     @Override
     protected int strength(Channel channel) {
-        int held = heldKeys();
-        boolean forward = (held & KEY_FORWARD) != 0;
-        boolean backward = (held & KEY_BACKWARD) != 0;
         return switch (channel) {
-            case FORWARD -> forward && !backward ? 15 : 0;
-            case BACKWARD -> backward && !forward ? 15 : 0;
-            // On while neither pedal (or both) is held, including when parked.
-            case BRAKE -> forward == backward ? 15 : 0;
+            case FORWARD -> Math.max(0, lift);
+            case BACKWARD -> Math.max(0, -lift);
             case LEFT -> Math.max(0, -steer);
             case RIGHT -> Math.max(0, steer);
-            case THROTTLE -> throttle;
-            case IDLE -> throttle == 0 ? 15 : 0;
             case BUTTON_1, BUTTON_2, BUTTON_3, BUTTON_4 ->
                     isButtonOn(channel.ordinal() - Channel.BUTTON_1.ordinal()) ? 15 : 0;
-            case SPEED, REVERSE -> 0;
+            case BRAKE, THROTTLE, IDLE, SPEED, REVERSE -> 0;
         };
     }
 
@@ -235,24 +231,9 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
         return (buttons & (1 << index)) != 0;
     }
 
-    public void moveThrottle(int amount) {
-        int next = Math.max(0, Math.min(15, throttle + amount));
-        if (next == throttle)
-            return;
-        throttle = next;
-        level.playSound(null, worldPosition, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.2f, 0.5f + next / 30f);
-        setChanged();
-        sync();
-    }
-
-    public int getThrottle() {
-        return throttle;
-    }
-
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        tag.putInt("Throttle", throttle);
         tag.putInt("Buttons", buttons);
         tag.putInt("ButtonStyles", buttonStyles);
     }
@@ -260,17 +241,19 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        throttle = tag.getInt("Throttle");
         buttons = tag.getInt("Buttons");
         buttonStyles = tag.getInt("ButtonStyles");
         if (tag.contains("Steer"))
             steer = tag.getInt("Steer");
+        if (tag.contains("Lift"))
+            lift = tag.getInt("Lift");
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
         tag.putInt("Steer", steer);
+        tag.putInt("Lift", lift);
         return tag;
     }
 
@@ -289,8 +272,8 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
         lastWorldPos = now;
         lastRenderSteer = renderSteer;
         renderSteer += (steer - renderSteer) * 0.6f;
-        lastRenderThrottle = renderThrottle;
-        renderThrottle += (throttle - renderThrottle) * 0.4f;
+        lastRenderLift = renderLift;
+        renderLift += (lift - renderLift) * 0.6f;
     }
 
     /** Blocks per second. */
@@ -302,7 +285,7 @@ public class DashboardBlockEntity extends LinkedBlockEntity {
         return lastRenderSteer + (renderSteer - lastRenderSteer) * partialTick;
     }
 
-    public float getRenderThrottle(float partialTick) {
-        return lastRenderThrottle + (renderThrottle - lastRenderThrottle) * partialTick;
+    public float getRenderLift(float partialTick) {
+        return lastRenderLift + (renderLift - lastRenderLift) * partialTick;
     }
 }

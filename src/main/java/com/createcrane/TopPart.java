@@ -4,7 +4,7 @@ import net.minecraft.util.StringRepresentable;
 
 /** The large part mounted on top of a dashboard section. Buttons are counted separately. */
 public enum TopPart implements StringRepresentable {
-    NONE, WHEEL, THROTTLE;
+    NONE, JOYSTICK;
 
     @Override
     public String getSerializedName() {

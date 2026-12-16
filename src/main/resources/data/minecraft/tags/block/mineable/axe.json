@@ -1,7 +1,6 @@
 {
  "values": [
   "createcrane:dashboard",
-  "createcrane:throttle_box",
-  "createcrane:gear_box"
+  "createcrane:hydraulic_drive"
  ]
 }

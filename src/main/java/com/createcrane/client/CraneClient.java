@@ -13,8 +13,8 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid = CreateCrane.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class CraneClient {
-    public static final ModelResourceLocation WHEEL_MODEL = part("steering_wheel");
-    public static final ModelResourceLocation LEVER_MODEL = part("throttle_lever");
+    public static final ModelResourceLocation JOY_BASE = part("joystick_base");
+    public static final ModelResourceLocation JOY_STICK = part("joystick_stick");
     private static final String[] COLORS = {"red", "yellow", "green", "blue"};
     /** [style][colour][off, on] */
     public static final ModelResourceLocation[][][] BUTTON_MODELS = new ModelResourceLocation[4][4][2];
@@ -39,8 +39,8 @@ public final class CraneClient {
 
     @SubscribeEvent
     public static void models(ModelEvent.RegisterAdditional event) {
-        event.register(WHEEL_MODEL);
-        event.register(LEVER_MODEL);
+        event.register(JOY_BASE);
+        event.register(JOY_STICK);
         event.register(LED_OFF);
         event.register(LED_ON);
         event.register(GEAR_LOW);
