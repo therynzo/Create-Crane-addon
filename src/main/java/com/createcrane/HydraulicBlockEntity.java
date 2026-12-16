@@ -97,10 +97,10 @@ public class HydraulicBlockEntity extends SplitShaftBlockEntity {
     }
 
     @Override
-    public void setRemoved() {
+    public void remove() {
         unregister(0);
         unregister(1);
-        super.setRemoved();
+        super.remove();
     }
 
     @Override
