@@ -1,0 +1,29 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "createcrane:block/hydraulic_anchor",
+   "x": 180
+  },
+  "facing=up": {
+   "model": "createcrane:block/hydraulic_anchor"
+  },
+  "facing=north": {
+   "model": "createcrane:block/hydraulic_anchor",
+   "x": 270
+  },
+  "facing=south": {
+   "model": "createcrane:block/hydraulic_anchor",
+   "x": 90
+  },
+  "facing=east": {
+   "model": "createcrane:block/hydraulic_anchor",
+   "x": 90,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "createcrane:block/hydraulic_anchor",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

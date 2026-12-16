@@ -20,8 +20,6 @@ public final class CraneClient {
     public static final ModelResourceLocation[][][] BUTTON_MODELS = new ModelResourceLocation[4][4][2];
     public static final ModelResourceLocation LED_OFF = part("led_off");
     public static final ModelResourceLocation LED_ON = part("led_on");
-    public static final ModelResourceLocation GEAR_LOW = part("hydraulic_drive_low");
-    public static final ModelResourceLocation GEAR_HIGH = part("hydraulic_drive_high");
 
     static {
         for (ButtonStyle style : ButtonStyle.values())
@@ -43,8 +41,6 @@ public final class CraneClient {
         event.register(JOY_STICK);
         event.register(LED_OFF);
         event.register(LED_ON);
-        event.register(GEAR_LOW);
-        event.register(GEAR_HIGH);
         for (ModelResourceLocation[][] style : BUTTON_MODELS)
             for (ModelResourceLocation[] button : style) {
                 event.register(button[0]);

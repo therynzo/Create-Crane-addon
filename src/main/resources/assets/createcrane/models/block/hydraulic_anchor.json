@@ -1,23 +1,55 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "paint": "createcrane:block/hyd_paint",
   "plate": "createcrane:block/hyd_plate",
+  "paint": "createcrane:block/hyd_paint",
   "rod": "createcrane:block/hyd_rod",
-  "gearbox": "create:block/gearbox",
+  "axis": "create:block/axis_top",
   "particle": "createcrane:block/hyd_paint"
  },
  "elements": [
   {
    "from": [
+    1,
     0,
-    12,
-    0
+    1
    ],
    "to": [
-    16,
-    16,
-    16
+    15,
+    3,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#plate"
+    },
+    "south": {
+     "texture": "#plate"
+    },
+    "east": {
+     "texture": "#plate"
+    },
+    "west": {
+     "texture": "#plate"
+    },
+    "up": {
+     "texture": "#plate"
+    },
+    "down": {
+     "texture": "#plate"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    3,
+    4
+   ],
+   "to": [
+    12,
+    7,
+    12
    ],
    "faces": {
     "north": {
@@ -33,22 +65,22 @@
      "texture": "#paint"
     },
     "up": {
-     "texture": "#plate"
+     "texture": "#paint"
     },
     "down": {
-     "texture": "#plate"
+     "texture": "#paint"
     }
    }
   },
   {
    "from": [
     6,
-    0,
+    7,
     6
    ],
    "to": [
     10,
-    16,
+    10,
     10
    ],
    "faces": {

@@ -1,6 +1,7 @@
 {
  "values": [
   "createcrane:dashboard",
-  "createcrane:hydraulic_drive"
+  "createcrane:hydraulic_cylinder",
+  "createcrane:hydraulic_anchor"
  ]
 }

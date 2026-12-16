@@ -36,9 +36,13 @@ public class CreateCrane {
     public static final DeferredBlock<DashboardBlock> DASHBOARD = BLOCKS.register("dashboard",
             () -> new DashboardBlock(BlockBehaviour.Properties.of().strength(2f).sound(SoundType.WOOD).noOcclusion()));
     public static final DeferredItem<BlockItem> DASHBOARD_ITEM = ITEMS.registerSimpleBlockItem(DASHBOARD);
-    public static final DeferredBlock<HydraulicBlock> HYDRAULIC = BLOCKS.register("hydraulic_drive",
+    public static final DeferredBlock<HydraulicBlock> HYDRAULIC = BLOCKS.register("hydraulic_cylinder",
             () -> new HydraulicBlock(BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL).noOcclusion()));
     public static final DeferredItem<BlockItem> HYDRAULIC_ITEM = ITEMS.registerSimpleBlockItem(HYDRAULIC);
+    public static final DeferredBlock<HydraulicAnchorBlock> ANCHOR = BLOCKS.register("hydraulic_anchor",
+            () -> new HydraulicAnchorBlock(BlockBehaviour.Properties.of().strength(2.5f).sound(SoundType.METAL).noOcclusion()));
+    public static final DeferredItem<Item> ANCHOR_ITEM = ITEMS.register("hydraulic_anchor",
+            () -> new HydraulicAnchorItem(ANCHOR.get(), new Item.Properties()));
     public static final DeferredItem<Item> JOYSTICK = ITEMS.registerSimpleItem("joystick");
     public static final DeferredItem<Item> BUTTON = ITEMS.registerSimpleItem("button");
     public static final DeferredItem<Item> PUSH_BUTTON = ITEMS.registerSimpleItem("push_button");
@@ -54,7 +58,7 @@ public class CreateCrane {
                     () -> BlockEntityType.Builder.of(DashboardBlockEntity::new, DASHBOARD.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HydraulicBlockEntity>> HYDRAULIC_BE =
-            BLOCK_ENTITIES.register("hydraulic_drive",
+            BLOCK_ENTITIES.register("hydraulic_cylinder",
                     () -> BlockEntityType.Builder.of(HydraulicBlockEntity::new, HYDRAULIC.get()).build(null));
 
     public static final DeferredHolder<MenuType<?>, MenuType<LinkMenu>> LINK_MENU =
@@ -68,6 +72,7 @@ public class CreateCrane {
                 .displayItems((params, out) -> {
                     out.accept(DASHBOARD_ITEM.get());
                     out.accept(HYDRAULIC_ITEM.get());
+                    out.accept(ANCHOR_ITEM.get());
                     out.accept(JOYSTICK.get());
                     out.accept(BUTTON.get());
                     out.accept(PUSH_BUTTON.get());
@@ -80,6 +85,7 @@ public class CreateCrane {
     }
 
     public CreateCrane(IEventBus bus) {
+        CraneContraptions.init();
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
@@ -92,7 +98,8 @@ public class CreateCrane {
     /** Lets shift + right-click reach the dashboard even with something in the off hand. */
     private static void allowSneakUse(PlayerInteractEvent.RightClickBlock event) {
         if (event.getEntity().isShiftKeyDown() && event.getEntity().getMainHandItem().isEmpty()
-                && event.getLevel().getBlockState(event.getPos()).is(DASHBOARD.get()))
+                && (event.getLevel().getBlockState(event.getPos()).is(DASHBOARD.get())
+                || event.getLevel().getBlockState(event.getPos()).is(HYDRAULIC.get())))
             event.setUseBlock(TriState.TRUE);
     }
 }

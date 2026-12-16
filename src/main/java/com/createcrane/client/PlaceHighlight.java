@@ -136,6 +136,6 @@ public final class PlaceHighlight {
     }
 
     private static boolean ours(ItemStack stack) {
-        return stack.is(CreateCrane.DASHBOARD_ITEM.get()) || stack.is(CreateCrane.HYDRAULIC_ITEM.get());
+        return stack.is(CreateCrane.DASHBOARD_ITEM.get());
     }
 }

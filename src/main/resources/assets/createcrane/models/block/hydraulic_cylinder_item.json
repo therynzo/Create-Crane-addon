@@ -1,10 +1,10 @@
 {
  "parent": "minecraft:block/block",
  "textures": {
-  "paint": "createcrane:block/hyd_paint",
   "plate": "createcrane:block/hyd_plate",
+  "paint": "createcrane:block/hyd_paint",
   "rod": "createcrane:block/hyd_rod",
-  "gearbox": "create:block/gearbox",
+  "axis": "create:block/axis_top",
   "particle": "createcrane:block/hyd_paint"
  },
  "elements": [
@@ -16,140 +16,21 @@
    ],
    "to": [
     16,
-    2,
+    4,
     16
    ],
    "faces": {
     "north": {
-     "texture": "#paint"
-    },
-    "south": {
-     "texture": "#paint"
-    },
-    "east": {
-     "texture": "#paint"
-    },
-    "west": {
-     "texture": "#paint"
-    },
-    "up": {
      "texture": "#plate"
     },
-    "down": {
+    "south": {
      "texture": "#plate"
-    }
-   }
-  },
-  {
-   "from": [
-    0.95,
-    2,
-    2
-   ],
-   "to": [
-    15.05,
-    12,
-    14
-   ],
-   "faces": {
-    "east": {
-     "texture": "#gearbox"
-    },
-    "west": {
-     "texture": "#gearbox"
-    },
-    "down": {
-     "texture": "#gearbox"
-    }
-   }
-  },
-  {
-   "from": [
-    0,
-    2,
-    0
-   ],
-   "to": [
-    16,
-    12,
-    2
-   ],
-   "faces": {
-    "north": {
-     "texture": "#paint"
-    },
-    "south": {
-     "texture": "#paint"
     },
     "east": {
-     "texture": "#paint"
+     "texture": "#plate"
     },
     "west": {
-     "texture": "#paint"
-    },
-    "up": {
-     "texture": "#paint"
-    },
-    "down": {
-     "texture": "#paint"
-    }
-   }
-  },
-  {
-   "from": [
-    0,
-    2,
-    14
-   ],
-   "to": [
-    16,
-    12,
-    16
-   ],
-   "faces": {
-    "north": {
-     "texture": "#paint"
-    },
-    "south": {
-     "texture": "#paint"
-    },
-    "east": {
-     "texture": "#paint"
-    },
-    "west": {
-     "texture": "#paint"
-    },
-    "up": {
-     "texture": "#paint"
-    },
-    "down": {
-     "texture": "#paint"
-    }
-   }
-  },
-  {
-   "from": [
-    0,
-    12,
-    0
-   ],
-   "to": [
-    16,
-    16,
-    16
-   ],
-   "faces": {
-    "north": {
-     "texture": "#paint"
-    },
-    "south": {
-     "texture": "#paint"
-    },
-    "east": {
-     "texture": "#paint"
-    },
-    "west": {
-     "texture": "#paint"
+     "texture": "#plate"
     },
     "up": {
      "texture": "#plate"
@@ -162,13 +43,141 @@
   {
    "from": [
     5,
-    15.4,
-    5
+    4,
+    2
    ],
    "to": [
     11,
-    16,
+    13,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#paint"
+    },
+    "south": {
+     "texture": "#paint"
+    },
+    "east": {
+     "texture": "#paint"
+    },
+    "west": {
+     "texture": "#paint"
+    },
+    "up": {
+     "texture": "#paint"
+    },
+    "down": {
+     "texture": "#paint"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    4,
+    5
+   ],
+   "to": [
+    14,
+    13,
     11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#paint"
+    },
+    "south": {
+     "texture": "#paint"
+    },
+    "east": {
+     "texture": "#paint"
+    },
+    "west": {
+     "texture": "#paint"
+    },
+    "up": {
+     "texture": "#paint"
+    },
+    "down": {
+     "texture": "#paint"
+    }
+   }
+  },
+  {
+   "from": [
+    3.2,
+    4,
+    3.2
+   ],
+   "to": [
+    12.8,
+    13,
+    12.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#paint"
+    },
+    "south": {
+     "texture": "#paint"
+    },
+    "east": {
+     "texture": "#paint"
+    },
+    "west": {
+     "texture": "#paint"
+    },
+    "up": {
+     "texture": "#paint"
+    },
+    "down": {
+     "texture": "#paint"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    13,
+    4.5
+   ],
+   "to": [
+    11.5,
+    16,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#plate"
+    },
+    "south": {
+     "texture": "#plate"
+    },
+    "east": {
+     "texture": "#plate"
+    },
+    "west": {
+     "texture": "#plate"
+    },
+    "up": {
+     "texture": "#plate"
+    },
+    "down": {
+     "texture": "#plate"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    16,
+    6.5
+   ],
+   "to": [
+    9.5,
+    16.1,
+    9.5
    ],
    "faces": {
     "north": {
