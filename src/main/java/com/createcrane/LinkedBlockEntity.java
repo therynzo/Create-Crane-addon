@@ -123,12 +123,13 @@ public abstract class LinkedBlockEntity extends BlockEntity {
     /** Sets a Redstone Link up as the receiver for one channel. */
     public boolean link(BlockPos pos, Channel channel) {
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof RedstoneLinkBlock)
-                || BlockEntityBehaviour.get(level, pos, LinkBehaviour.TYPE) == null)
+        boolean drive = level.getBlockEntity(pos) instanceof HydraulicBlockEntity;
+        if (!drive && (!(state.getBlock() instanceof RedstoneLinkBlock)
+                || BlockEntityBehaviour.get(level, pos, LinkBehaviour.TYPE) == null))
             return false;
 
         LinkedBlockEntity previous = sourceOf(level, pos);
-        if (previous != null)
+        if (previous != null && (!drive || previous != this))
             previous.cut(pos);
 
         int id = channel.ordinal();
@@ -138,8 +139,12 @@ public abstract class LinkedBlockEntity extends BlockEntity {
             setFrequency(id * 2 + 1, pair[1]);
             autoChannels |= 1 << id;
         }
-        tune(pos, id);
-        level.setBlock(pos, level.getBlockState(pos).setValue(RedstoneLinkBlock.RECEIVER, true), Block.UPDATE_ALL);
+        if (level.getBlockEntity(pos) instanceof HydraulicBlockEntity hydraulic)
+            hydraulic.attach(this, id);
+        else {
+            tune(pos, id);
+            level.setBlock(pos, level.getBlockState(pos).setValue(RedstoneLinkBlock.RECEIVER, true), Block.UPDATE_ALL);
+        }
 
         BlockEntity receiver = level.getBlockEntity(pos);
         BlockPos back = worldPosition.subtract(pos);
@@ -152,7 +157,15 @@ public abstract class LinkedBlockEntity extends BlockEntity {
         return true;
     }
 
+    public static boolean isReceiverBlock(BlockState state) {
+        return state.getBlock() instanceof RedstoneLinkBlock || state.getBlock() instanceof HydraulicBlock;
+    }
+
     private void tune(BlockPos pos, int channel) {
+        if (level.getBlockEntity(pos) instanceof HydraulicBlockEntity hydraulic) {
+            hydraulic.retune(this, channel);
+            return;
+        }
         LinkBehaviour behaviour = BlockEntityBehaviour.get(level, pos, LinkBehaviour.TYPE);
         if (behaviour == null)
             return;
@@ -189,6 +202,11 @@ public abstract class LinkedBlockEntity extends BlockEntity {
 
     /** Clears a receiver's frequencies and forgets it. */
     public static void blank(Level level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof HydraulicBlockEntity hydraulic) {
+            hydraulic.clearLinks();
+            hydraulic.getPersistentData().remove(SOURCE_KEY);
+            return;
+        }
         LinkBehaviour behaviour = BlockEntityBehaviour.get(level, pos, LinkBehaviour.TYPE);
         if (behaviour == null)
             return;
@@ -232,7 +250,7 @@ public abstract class LinkedBlockEntity extends BlockEntity {
             return;
         for (Target target : List.copyOf(targets)) {
             BlockPos pos = worldPosition.offset(target.offset());
-            if (level.isLoaded(pos) && !(level.getBlockState(pos).getBlock() instanceof RedstoneLinkBlock))
+            if (level.isLoaded(pos) && !isReceiverBlock(level.getBlockState(pos)))
                 forget(target.offset());
         }
     }

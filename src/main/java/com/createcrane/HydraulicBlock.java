@@ -4,7 +4,12 @@ import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -36,5 +41,25 @@ public class HydraulicBlock extends RotatedPillarKineticBlock implements IBE<Hyd
     @Override
     public BlockEntityType<? extends HydraulicBlockEntity> getBlockEntityType() {
         return CreateCrane.HYDRAULIC_BE.get();
+    }
+
+    /** Shift + right-click shows what this drive is linked to. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                               BlockHitResult hit) {
+        if (!player.isShiftKeyDown())
+            return InteractionResult.PASS;
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof HydraulicBlockEntity drive) {
+            Component ext = describe(drive.linkedChannel(0));
+            Component ret = describe(drive.linkedChannel(1));
+            player.displayClientMessage(Component.translatable("message.createcrane.hydraulic_links", ext, ret), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static Component describe(int channel) {
+        return channel < 0 ? Component.translatable("hologram.createcrane.hydraulic_none")
+                : Component.translatable("channel.createcrane."
+                + Channel.values()[channel].name().toLowerCase(java.util.Locale.ROOT));
     }
 }

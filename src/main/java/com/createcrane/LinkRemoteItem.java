@@ -84,7 +84,7 @@ public class LinkRemoteItem extends Item {
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
         boolean isSource = level.getBlockEntity(pos) instanceof LinkedBlockEntity;
-        boolean isReceiver = level.getBlockState(pos).getBlock() instanceof RedstoneLinkBlock;
+        boolean isReceiver = LinkedBlockEntity.isReceiverBlock(level.getBlockState(pos));
         if (player == null || (!isSource && !isReceiver))
             return InteractionResult.PASS;
         if (level.isClientSide)

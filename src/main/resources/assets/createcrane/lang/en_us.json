@@ -42,5 +42,9 @@
  "hologram.createcrane.hydraulic_locked": "Locked - no signal",
  "hologram.createcrane.hydraulic_extend": "Extending %s%%",
  "hologram.createcrane.hydraulic_retract": "Retracting %s%%",
- "item.createcrane.joystick": "Crane Joystick"
+ "item.createcrane.joystick": "Crane Joystick",
+ "hologram.createcrane.hydraulic_ext_link": "Extend: %s",
+ "hologram.createcrane.hydraulic_ret_link": "Retract: %s",
+ "hologram.createcrane.hydraulic_none": "not linked",
+ "message.createcrane.hydraulic_links": "Extend: %s | Retract: %s  (use the Link Remote to link)"
 }
