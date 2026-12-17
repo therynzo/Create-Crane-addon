@@ -21,6 +21,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod(CreateCrane.ID)
 public class CreateCrane {
@@ -85,12 +86,16 @@ public class CreateCrane {
     }
 
     public CreateCrane(IEventBus bus) {
-        CraneContraptions.init();
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
         TABS.register(bus);
+        // Contraption types can only be added while registries are open, so wait for the register event.
+        bus.addListener((RegisterEvent event) -> {
+            if (event.getRegistryKey().equals(Registries.BLOCK))
+                CraneContraptions.init();
+        });
         bus.addListener(Network::register);
         NeoForge.EVENT_BUS.addListener(CreateCrane::allowSneakUse);
     }
